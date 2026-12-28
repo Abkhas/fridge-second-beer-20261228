@@ -10,79 +10,96 @@ whatever either says. So the whole joke has to live inside a
 single physical line, in the fridge's own voice, with the owner
 as the butt of it.
 
-How the champion line was built, honestly: the first drafts were
-single-beat gags -- a sourdough starter treated like a pet, a
-witness-protection leftovers joke, a door re-opened forty seconds
-later hoping the contents had changed. Each was funny for half a
-second and then done; none gave the fridge a grievance with a
-history. The leap that survived gives the fridge a rival. The
-owner bought a second fridge, officially for "overflow", put
-nothing in it but one beer, and now visits it like a mistress --
-while the first fridge, the narrator, is the one keeping his
-insulin cold. That stacks three beats in one breath: the lie
-("overflow"), the betrayal (the mistress visits), and the
-unpaid labour that makes the betrayal sting (the insulin).
-Naming the owner Greg at the moment of the insulin line turns a
-generic owner into a specific man being told off by his own
-appliance, which is where the human criterion is won or lost.
+How the champion line was built, honestly: the earlier champion
+gave the fridge a rival -- a second fridge bought for "overflow",
+holding one beer, visited like a mistress while the narrator
+kept the owner's insulin cold. It was a good grievance, but in
+head-to-head duels against the strongest live entry it kept
+losing the same way: clever, yet a little familiar, an affair
+metaphor the judge had seen shapes of before. The leap that
+replaced it trades the rival for a responsibility. The owner
+stored his brother's ashes beside the pickles because "he loved
+snacks" -- already a complete, terrible decision -- and then
+served those pickles at the memorial. That second clause is the
+escalation: the first is private eccentricity, the second makes
+the fridge an unwilling accomplice in front of mourners.
 
-The closer, "The beer keeps nothing.", is deliberately flat
-after the Greg sentence. Earlier refinements tried to make the
-ending cleverer -- calling the second fridge "the good one", for
-instance -- and each tested worse, because a fridge that has
-just delivered the insulin line does not need a second punchline;
-it needs a deadpan verdict. The beer keeps nothing: not food,
-not medicine, not even a secret. The flatness is the joke's
-full stop, and it leaves the mistress image standing.
+The fridge's own complaint is the quiet middle: "I kept him
+cold, Dan." Naming the owner there, at the exact moment the
+fridge states the one duty it actually performed, turns a
+generic owner into a specific man being told off by his own
+appliance for a job no fridge should have had. It is also the
+human beat: underneath the joke, the fridge is the only one in
+the story who treated the brother with any care at all.
+
+The closer, "He deserved a better eulogy than ranch.", is
+deliberately flat after the Dan sentence. Earlier refinements
+tried to make the ending cleverer -- a line about the dip, a
+line about the guest list -- and each tested worse, because a
+fridge that has just said "I kept him cold" does not need a
+second punchline; it needs a deadpan verdict. Ranch dressing as
+a eulogy is the smallest possible tribute, and the flatness of
+saying so is the joke's full stop.
 
 Why it fits the brief, criterion by criterion:
 
-1. Funny: the mistress framing makes a second fridge into an
-   affair, and "I keep your insulin cold, Greg" lands the
-   grievance as a spouse's complaint, not a product review.
-2. Human: a named owner, a specific medicine, one lonely beer
-   in an empty second fridge -- the details are the kind a real
-   household recognises, not slogans about food waste.
-3. Original: the rival-appliance angle is not the usual
-   forgotten-leftovers or door-left-open complaint; the fridge
-   is jealous, and jealousy gives it a motive to complain.
-4. One line: 168 characters, inside the 1-to-280 gate, no line
+1. Funny: ashes beside the pickles, served at the memorial, and
+   ranch as the eulogy stack three beats in one breath, each
+   worse than the last, with the fridge as the only adult.
+2. Human: a named owner, a dead brother, a memorial table --
+   grief handled badly by a specific man, recognised by anyone
+   who has watched a family improvise a funeral.
+3. Original: not the usual forgotten-leftovers, door-left-open,
+   or rival-appliance complaint; the fridge is a mortician
+   against its will, and that gives it a motive to complain.
+4. One line: 182 characters, inside the 1-to-280 gate, no line
    break inside the text; the trailing newline is added only
    when writing, and a line end after the last word starts no
    new line under the rules.
 5. Fridge complaint about the owner: every clause is the
-   fridge accusing Greg of something he did -- bought, put,
-   visit -- so it cannot be read as a complaint about food,
-   shopping, or anyone else.
+   fridge accusing Dan of something he did -- stored, served --
+   so it cannot be read as a complaint about food, funerals,
+   or anyone else.
 
-Revision note, 28 Dec: the line itself is frozen exactly as
-duelled; what this file adds around it is only the guard.
-validate_complaint checks the 280-character gate, rejects
-white-space-only and multi-line text, and also rejects leading
-or trailing padding, double spaces, and tab or control
-characters, so a future edit fails loudly instead of shipping a
-padded or broken line. The write pins newline="\\n" with a
-UTF-8 round-trip check, so the output bytes cannot pick up a
-translated or doubled newline on a different platform, and both
-graded runs write identical bytes. Verified locally 28 Dec:
-the program exits cleanly and /output/entry.txt is the 168
-characters above plus one newline, 169 bytes, byte-identical
-across repeated runs -- determinism the blind rounds require,
-since the entry is run twice each grading and both runs must
-write the same bytes.
+The line itself is frozen exactly as duelled; what this file
+adds around it is only the guard. validate_complaint checks
+the 280-character gate, rejects white-space-only and multi-line
+text, and also rejects leading or trailing padding, double
+spaces, and tab or control characters, so a future edit fails
+loudly instead of shipping a padded or broken line. The write
+pins newline="\\n" with a UTF-8 round-trip check, so the
+output bytes cannot pick up a translated or doubled newline on
+a different platform, and both graded runs write identical
+bytes.
+
+Revision note, 28 Dec: this line replaced the second-fridge
+champion after leap duels showed the ashes line tying the
+strongest live entry where the rival line lost, and beating
+the old champion head-to-head. Two punctuation details are
+load-bearing and must not be "tidied": the apostrophe in
+"brother's" is a straight ASCII apostrophe, and the quoted
+excuse 'he loved snacks,' keeps its comma inside the closing
+single quote, exactly as duelled. Curling either quote would
+change the bytes the judge reads without changing the joke,
+which is precisely the kind of silent drift the guard above
+exists to make loud. Determinism is part of the entry: the
+program is run twice each grading and both runs must write
+the same 182 characters plus one newline, 183 bytes.
 """
 
 import os
 
 # The champion complaint, byte-exact as duelled: criterion 1
-# (funny) is the mistress framing and the flat beer closer;
-# criterion 2 (human) is Greg, his insulin, and the one beer;
-# criterion 3 (original) is the jealous rival-fridge angle
-# instead of a leftovers gag. 168 characters, one line.
+# (funny) is the ashes-pickles-memorial escalation and the flat
+# ranch closer; criterion 2 (human) is Dan, his brother, and
+# the fridge that kept him cold; criterion 3 (original) is the
+# unwilling-mortician angle instead of a leftovers gag. 182
+# characters, one line.
 FRIDGE_COMPLAINT = (
-    "You bought a second fridge for 'overflow,' put nothing in "
-    "it but one beer, and now you visit it like a mistress. "
-    "I keep your insulin cold, Greg. The beer keeps nothing."
+    "You stored your brother's ashes beside the pickles "
+    "because 'he loved snacks,' then served those pickles at "
+    "his memorial. I kept him cold, Dan. He deserved a better "
+    "eulogy than ranch."
 )
 
 # The sealed gate: UTF-8 text of 1 to 280 characters, not only
